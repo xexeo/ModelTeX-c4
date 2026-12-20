@@ -1,47 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ModelTeX-c4 — Diagramas de Arquitetura C4 em LaTeX/TikZ</title>
-  <meta name="description" content="Pacote LaTeX/TikZ para diagramas de arquitetura de software C4 (Contexto, Contêineres, Componentes e Implantação) sobre modeltex-base OMG DD 1.1.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>ModelTeX-c4 — Diagramas de Arquitetura C4 para LaTeX / TikZ</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <style>
-    :root { --accent:#1168BD; --ink:#1B2540; --muted:#4F5D75; --bg:#ffffff; --alt:#f8fafc; --border:#e2e8f0; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-    .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
-    .hero { padding:56px 0 44px; text-align:center; border-bottom:1px solid var(--border); background:linear-gradient(180deg,var(--alt),var(--bg)); position:relative; }
-    .hero img { max-width:420px; width:88%; height:auto; margin:0 auto 20px; display:block; }
-    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:#E3F2FD; color:var(--accent); font-weight:700; font-size:.85rem; margin-bottom:14px; }
-    h1 { font-size:2rem; margin-bottom:10px; }
-    .lead { color:var(--muted); max-width:680px; margin:0 auto 22px; font-size:1.05rem; }
-    .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-    .btn { padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.94rem; }
+    :root { --bg:#ffffff; --fg:#182032; --muted:#4b5563; --accent:#1168BD; --accent-dark:#08427B; --card:#f8fafc; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--fg); background:var(--bg); line-height:1.6; }
+    main { max-width:980px; margin:0 auto; padding:2rem 1.25rem 3rem; }
+    .hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.5rem 0 2rem; border-bottom:1px solid var(--border); }
+    .hero img.logo { height:56px; width:auto; }
+    .badge { display:inline-block; padding:.22rem .65rem; border-radius:999px; font-size:.82rem; font-weight:600; background:#dbeafe; color:#08427B; }
+    .actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
+    .btn { display:inline-block; padding:.55rem 1.1rem; border-radius:8px; text-decoration:none; font-weight:600; font-size:.94rem; }
     .btn-primary { background:var(--accent); color:#fff; }
-    .btn-secondary { background:#fff; color:var(--ink); border:1px solid var(--border); }
-    .lang { position:absolute; top:16px; right:20px; font-size:.85rem; }
-    .lang a { color:var(--accent); font-weight:600; text-decoration:none; }
+    .btn-primary:hover { background:var(--accent-dark); }
+    .btn-ghost { border:1px solid var(--border); color:var(--fg); background:#fff; }
+    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+    h2 { margin-top:2.4rem; font-size:1.4rem; color:var(--accent-dark); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-top:1rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.2rem; }
+    .card h3 { margin:.1rem 0 .45rem; font-size:1.05rem; color:var(--accent-dark); }
+    .example { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin:1.25rem 0; }
+    .example img { display:block; max-width:100%; height:auto; margin:0 auto; }
+    .example figcaption { margin-top:.8rem; font-size:.92rem; color:var(--muted); text-align:center; }
+    pre { background:#0f172a; color:#e2e8f0; padding:1rem 1.15rem; border-radius:10px; overflow-x:auto; font-size:.86rem; line-height:1.5; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
   </style>
 </head>
 <body>
+  <script src="https://xexeo.github.io/assets/header.js"></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" data-current="c4" data-lang="pt"></script>
   <main>
     <section class="hero">
-      <div class="lang"><a href="../">EN</a></div>
-      <div class="wrap">
-        <img src="../logo.svg" alt="ModelTeX-c4">
-        <span class="badge">Em desenvolvimento</span>
-        <h1>Diagramas de Arquitetura de Software C4</h1>
-        <p class="lead">Diagramas de Contexto de Sistema, Contêineres, Componentes, Dinâmicos e de Implantação em LaTeX/TikZ segundo o modelo C4, construídos sobre <code>modeltex-base</code> OMG DD 1.1. Atualmente em desenvolvimento.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-c4">Repositório GitHub ↗</a>
-          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">Família ModelTeX ↗</a>
+      <div>
+        <img class="logo" src="../logo.svg" alt="Logo ModelTeX-c4">
+        <p style="margin:.75rem 0 .4rem;color:var(--muted);max-width:640px;">
+          Componha diagramas de <strong>Arquitetura de Software C4</strong> (Simon Brown) — Contexto, Contêineres, Componentes, Dinâmico e Implantação — diretamente em LaTeX/TikZ sobre o núcleo OMG Diagram Definition 1.1 (<code>modeltex-base</code>).
+        </p>
+        <span class="badge">v0.1.0 · Lançado</span>
+        <div class="actions">
+          <a class="btn btn-primary" href="../manual.pdf">Baixar Manual (PDF)</a>
+          <a class="btn btn-ghost" href="https://github.com/xexeo/ModelTeX-c4">Repositório GitHub</a>
+          <a class="btn btn-ghost" href="../">English</a>
         </div>
       </div>
     </section>
+
+    <h2>Destaques</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Vocabulário C4 Completo</h3>
+        <p>Oferece <code>\Person</code>, <code>\SoftwareSystem</code>, <code>\Container</code> (incluindo bancos <code>db</code> em cilindro), <code>\Component</code>, <code>\Boundary</code>, <code>\DeploymentNode</code>, <code>\Rel</code> (com <code>step=</code>) e <code>\BiRel</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Núcleo OMG DD 1.1</h3>
+        <p>Valida unicidade de IDs, pertencimento a fronteiras e extremidades de relacionamentos via <code>modeltex-base</code>, com estilização global ou local via <code>\ModelTeXSetStyle</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Modo Preto e Branco</h3>
+        <p>Use <code>[monochrome]</code> em <code>c4diagram</code> para saída estritamente preto e branco (fundo branco, traço e texto pretos), verificado em <code>pdfLaTeX</code> e <code>LuaLaTeX</code>.</p>
+      </div>
+    </div>
+
+    <h2>Exemplos</h2>
+
+    <figure class="example">
+      <img src="../ex-context.png" alt="Exemplo de Diagrama de Contexto C4">
+      <figcaption><strong>Nível 1 — Diagrama de Contexto:</strong> Cliente, sistema interno Internet Banking e sistemas externos.</figcaption>
+    </figure>
+
+    <figure class="example">
+      <img src="../ex-container.png" alt="Exemplo de Diagrama de Contêineres C4">
+      <figcaption><strong>Nível 2 — Diagrama de Contêineres com Fronteira:</strong> Aplicação Web, API, cilindro PostgreSQL e fronteira tracejada do sistema.</figcaption>
+    </figure>
+
+    <figure class="example">
+      <img src="../ex-monochrome.png" alt="Exemplo C4 em modo monocromático">
+      <figcaption><strong>Saída Preto e Branco (<code>[monochrome]</code>):</strong> Numeração dinâmica de passos (<code>step=1</code>, <code>step=2</code>) estritamente em preto e branco.</figcaption>
+    </figure>
+
+    <h2>Início Rápido</h2>
+    <pre><code>\usepackage{modeltex-c4}
+
+\begin{c4diagram}
+  \Person[at={(0,3.8)}]{user}{Customer}{A bank customer with personal accounts.}
+  \SoftwareSystem[at={(0,0)}]{bank}{Internet Banking}{Manages accounts and payments.}
+  \SoftwareSystem[at={(7.0,0)},external]{mail}{E-mail System}{External SMTP service.}
+  \Rel{user}{bank}{Views balances}{HTTPS}
+  \Rel{bank}{mail}{Sends notifications}{SMTP}
+\end{c4diagram}</code></pre>
   </main>
-  <script src="https://xexeo.github.io/assets/header.js" defer></script>
-  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
-  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js"></script>
 </body>
 </html>
