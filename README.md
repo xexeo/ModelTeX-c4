@@ -1,9 +1,13 @@
+<p align="center">
+  <img src="logo.svg" alt="ModelTeX-c4 logo" width="440">
+</p>
+
 # ModelTeX-c4
 
 **C4 software architecture diagrams for LaTeX / TikZ** — part of the [ModelTeX](https://xexeo.github.io/ModelTeX/) family, built natively on the OMG Diagram Definition 1.1 (`modeltex-base`) core.
 
-- **Web page:** https://xexeo.github.io/ModelTeX-c4/
-- **Portuguese page:** https://xexeo.github.io/ModelTeX-c4/pt/
+- **Web page (EN):** https://xexeo.github.io/ModelTeX-c4/
+- **Página Web (PT-BR):** https://xexeo.github.io/ModelTeX-c4/pt/
 - **Manual (PDF):** https://xexeo.github.io/ModelTeX-c4/manual.pdf
 - **Version:** `0.1.0`
 
@@ -16,28 +20,11 @@
 - **Global & local restyling + monochrome:** Full support for `\ModelTeXSetStyle`, local `color=` / TikZ options, and pure black-and-white `[monochrome]` output.
 - **Dual-engine verified:** Tested on both `pdfLaTeX` and `LuaLaTeX`.
 
-## Quick Start
+## Repository Structure
 
-```latex
-\usepackage{modeltex-c4}
-
-\begin{c4diagram}
-  \Person[at={(0,3.8)}]{user}{Customer}{A bank customer.}
-  \SoftwareSystem[at={(0,0)}]{bank}{Internet Banking}{Manages accounts and payments.}
-  \SoftwareSystem[at={(7.0,0)},external]{mail}{E-mail System}{External SMTP service.}
-  \Rel{user}{bank}{Views balances}{HTTPS}
-  \Rel{bank}{mail}{Sends notifications}{SMTP}
-\end{c4diagram}
-```
-
-## Build from Source
-
-```bash
-latex modeltex-c4.ins        # extracts modeltex-c4.sty and modeltex-c4-tests.tex
-pdflatex modeltex-c4.dtx     # compiles the manual
-pdflatex modeltex-c4-tests.tex
-lualatex modeltex-c4-tests.tex
-```
+- `modeltex-c4.dtx` / `modeltex-c4.ins` — Single literate source (manual, package, and executable test suite).
+- `examples/` — Standalone TikZ example sources (see [`examples/README.md`](examples/README.md)).
+- `docs/` — GitHub Pages site, compiled PDF manual, and rendered PNG gallery (see [`docs/README.md`](docs/README.md)).
 
 ## Author & License
 

@@ -1,98 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ModelTeX-c4 — C4 Software Architecture Diagrams for LaTeX / TikZ</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-c4 — C4 Software Architecture Diagrams for LaTeX &amp; TikZ</title>
+  <meta name="description" content="C4 software architecture diagrams (System Context, Containers, Components, Dynamic, and Deployment) for LaTeX and TikZ, built on the OMG Diagram Definition 1.1 core of modeltex-base.">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-c4/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-c4/pt/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <style>
-    :root { --bg:#ffffff; --fg:#182032; --muted:#4b5563; --accent:#1168BD; --accent-dark:#08427B; --card:#f8fafc; --border:#e2e8f0; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--fg); background:var(--bg); line-height:1.6; }
-    main { max-width:980px; margin:0 auto; padding:2rem 1.25rem 3rem; }
-    .hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.5rem 0 2rem; border-bottom:1px solid var(--border); }
-    .hero img.logo { height:56px; width:auto; }
-    .badge { display:inline-block; padding:.22rem .65rem; border-radius:999px; font-size:.82rem; font-weight:600; background:#dbeafe; color:#08427B; }
-    .actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
-    .btn { display:inline-block; padding:.55rem 1.1rem; border-radius:8px; text-decoration:none; font-weight:600; font-size:.94rem; }
-    .btn-primary { background:var(--accent); color:#fff; }
-    .btn-primary:hover { background:var(--accent-dark); }
-    .btn-ghost { border:1px solid var(--border); color:var(--fg); background:#fff; }
-    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
-    h2 { margin-top:2.4rem; font-size:1.4rem; color:var(--accent-dark); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-top:1rem; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.2rem; }
-    .card h3 { margin:.1rem 0 .45rem; font-size:1.05rem; color:var(--accent-dark); }
-    .example { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin:1.25rem 0; }
-    .example img { display:block; max-width:100%; height:auto; margin:0 auto; }
-    .example figcaption { margin-top:.8rem; font-size:.92rem; color:var(--muted); text-align:center; }
-    pre { background:#0f172a; color:#e2e8f0; padding:1rem 1.15rem; border-radius:10px; overflow-x:auto; font-size:.86rem; line-height:1.5; }
-    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <script src="https://xexeo.github.io/assets/header.js"></script>
-  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" data-current="c4" data-lang="en"></script>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="favicon.svg" alt="modeltex-c4 icon">
+        <span>ModelTeX<span class="suffix">-c4</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#examples">Examples</a>
+        <a href="#install">Install</a>
+        <a href="manual.pdf">Manual PDF</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
   <main>
     <section class="hero">
-      <div>
-        <img class="logo" src="logo.svg" alt="ModelTeX-c4 logo">
-        <p style="margin:.75rem 0 .4rem;color:var(--muted);max-width:640px;">
-          Typeset Simon Brown's <strong>C4 Software Architecture</strong> diagrams—System Context, Container, Component, Dynamic, and Deployment views—directly in LaTeX/TikZ on the OMG Diagram Definition 1.1 (<code>modeltex-base</code>) core.
-        </p>
-        <span class="badge">v0.1.0 · Released</span>
-        <div class="actions">
-          <a class="btn btn-primary" href="manual.pdf">Download Manual (PDF)</a>
-          <a class="btn btn-ghost" href="https://github.com/xexeo/ModelTeX-c4">GitHub Repository</a>
-          <a class="btn btn-ghost" href="pt/">Português</a>
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-c4 logo"></div>
+        <div class="badges">
+          <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
+          <span class="badge">C4 Model (Simon Brown)</span>
+          <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
+          <span class="badge">LPPL 1.3c</span>
+        </div>
+        <h1>C4 software architecture diagrams in native LaTeX &amp; TikZ</h1>
+        <p class="lead">Draw System Context, Container, Component, Dynamic, and Deployment diagrams following Simon Brown's C4 model, built natively on the OMG Diagram Definition 1.1 architecture of <code>modeltex-base</code> — with internal/external palettes, database cylinders, dashed boundaries, dynamic step numbering, scoped restyling, and pure black-and-white <code>monochrome</code> output.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="manual.pdf">Read the 4-Phase Manual (PDF)</a>
+          <a class="btn btn-secondary" href="#examples">Explore Examples</a>
         </div>
       </div>
     </section>
 
-    <h2>Highlights</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Complete C4 Vocabulary</h3>
-        <p>Provides <code>\Person</code>, <code>\SoftwareSystem</code>, <code>\Container</code> (including <code>db</code> cylinders), <code>\Component</code>, <code>\Boundary</code>, <code>\DeploymentNode</code>, <code>\Rel</code> (with <code>step=</code>), and <code>\BiRel</code>.</p>
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Complete C4 Vocabulary over OMG DD 1.1</h2>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-c4.dtx</code>) with a 4-test executable verification suite.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Elements</span>
+            <h3>People, Systems, Containers &amp; Components</h3>
+            <p><code>\Person</code>, <code>\SoftwareSystem</code>, <code>\Container</code> (with <code>db</code> cylinder option), and <code>\Component</code>, each supporting <code>external</code> grey styling.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Grouping &amp; Deployment</span>
+            <h3>Boundaries &amp; Deployment Nodes</h3>
+            <p><code>\Boundary</code> and <code>\DeploymentNode</code> staged on the background layer via <code>\ModelTeXStageGroup</code> with automatic member validation.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Relationships &amp; Styling</span>
+            <h3>Typed Arrows, Dynamic Steps &amp; Monochrome</h3>
+            <p><code>\Rel</code> (with optional <code>step=&lt;n&gt;</code>), <code>\BiRel</code>, global/scoped <code>\ModelTeXSetStyle</code>, and strict black-and-white <code>[monochrome]</code> output.</p>
+          </article>
+        </div>
       </div>
-      <div class="card">
-        <h3>OMG DD 1.1 Core</h3>
-        <p>Validates unique node IDs, boundary membership, and relationship endpoints via <code>modeltex-base</code>, with scoped styling through <code>\ModelTeXSetStyle</code>.</p>
+    </section>
+
+    <section id="examples">
+      <div class="wrap">
+        <h2 class="sec-title">Rendered C4 Examples</h2>
+        <p class="sec-sub">Compiled directly from the standalone examples in <code>examples/</code> and verified on both pdfLaTeX and LuaLaTeX.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Level 1 · System Context</span>
+            <h3>Internet Banking Context Diagram</h3>
+            <div class="fig"><img src="ex-context.png" alt="C4 System Context diagram example"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Level 2 · Containers &amp; Boundary</span>
+            <h3>Web App, API, Database Cylinder &amp; System Boundary</h3>
+            <div class="fig"><img src="ex-container.png" alt="C4 Container diagram example"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Monochrome · Print-Ready</span>
+            <h3>Pure Black-and-White Mode with Dynamic Steps (<code>\begin{c4diagram}[monochrome]</code>)</h3>
+            <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white C4 diagram example"></div>
+          </article>
+        </div>
       </div>
-      <div class="card">
-        <h3>Print-Ready Monochrome</h3>
-        <p>Pass <code>[monochrome]</code> to <code>c4diagram</code> for strict black-and-white publication output with white fills and black borders on both <code>pdfLaTeX</code> and <code>LuaLaTeX</code>.</p>
+    </section>
+
+    <section class="alt" id="install">
+      <div class="wrap">
+        <h2 class="sec-title">Build &amp; Verify</h2>
+        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.5+. Extract the package and test suite from <code>modeltex-c4.dtx</code>:</p>
+        <pre><code>latex modeltex-c4.ins
+pdflatex -halt-on-error modeltex-c4-tests.tex
+lualatex -halt-on-error modeltex-c4-tests.tex
+lualatex modeltex-c4.dtx</code></pre>
       </div>
-    </div>
-
-    <h2>Examples</h2>
-
-    <figure class="example">
-      <img src="ex-context.png" alt="C4 System Context diagram example">
-      <figcaption><strong>Level 1 — System Context Diagram:</strong> Customer, internal Internet Banking system, and external systems.</figcaption>
-    </figure>
-
-    <figure class="example">
-      <img src="ex-container.png" alt="C4 Container diagram example">
-      <figcaption><strong>Level 2 — Container Diagram with Boundary:</strong> Web Application, API Application, PostgreSQL database cylinder, and dashed system boundary.</figcaption>
-    </figure>
-
-    <figure class="example">
-      <img src="ex-monochrome.png" alt="C4 monochrome diagram example">
-      <figcaption><strong>Pure Black-and-White Output (<code>[monochrome]</code>):</strong> Dynamic step numbering (<code>step=1</code>, <code>step=2</code>) rendered strictly in black and white.</figcaption>
-    </figure>
-
-    <h2>Quick Start</h2>
-    <pre><code>\usepackage{modeltex-c4}
-
-\begin{c4diagram}
-  \Person[at={(0,3.8)}]{user}{Customer}{A bank customer with personal accounts.}
-  \SoftwareSystem[at={(0,0)}]{bank}{Internet Banking}{Manages accounts and payments.}
-  \SoftwareSystem[at={(7.0,0)},external]{mail}{E-mail System}{External SMTP service.}
-  \Rel{user}{bank}{Views balances}{HTTPS}
-  \Rel{bank}{mail}{Sends notifications}{SMTP}
-\end{c4diagram}</code></pre>
+    </section>
   </main>
-  <script src="https://xexeo.github.io/assets/footer.js"></script>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
 </body>
 </html>
